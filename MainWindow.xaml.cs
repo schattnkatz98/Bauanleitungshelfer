@@ -79,13 +79,13 @@ namespace WpfApp1
             cmd.CommandText = @"
             SELECT 
                 r.id AS recipe_id,
-                ri.name AS recipe_name,
+                i.name AS recipe_name,
                 ci.id AS component_id,
                 ci.name AS component_name,
-                rc.component_amount AS required_amount
+                rc.component_amount AS amount
             FROM recipe_components AS rc
             INNER JOIN recipe AS r ON rc.recipe = r.id
-            INNER JOIN item AS ri ON r.result = ri.id
+            INNER JOIN item AS i ON r.result = i.id
             INNER JOIN item AS ci ON rc.component = ci.id
             ORDER BY r.id;";
 
@@ -112,7 +112,7 @@ namespace WpfApp1
                 {
                     ItemId = Convert.ToInt32(reader["component_id"]),
                     Name = reader["component_name"].ToString() ?? "",
-                    RequiredAmount = Convert.ToInt32(reader["required_amount"])
+                    RequiredAmount = Convert.ToInt32(reader["amount"])
                 });
 
             }

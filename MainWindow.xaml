@@ -35,6 +35,7 @@
         <SolidColorBrush x:Key="OrangeBrush" Color="#F59E0B"/>
         <SolidColorBrush x:Key="PrimaryTextBrush" Color="#F8F8FB"/>
         <SolidColorBrush x:Key="SecondaryTextBrush" Color="#808295"/>
+        <SolidColorBrush x:Key="WhiteBrush" Color="#ffffff"/>
 
         <Style x:Key="WindowButtonStyle" TargetType="Button">
             <Setter Property="Width" Value="42"/>
@@ -296,10 +297,13 @@
                             <TextBlock Text="MANAGER" Foreground="#77798C" FontSize="9" FontWeight="SemiBold"/>
                         </StackPanel>
                     </StackPanel>
-                    <Border Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,22,0" Padding="13,7" Background="#142B24" CornerRadius="15">
+                    <Border Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,22,0" Padding="13,7" Background="#142B24" BorderBrush="#142B24" BorderThickness="1" CornerRadius="15">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse Width="8" Height="8" Fill="{StaticResource GreenBrush}" Margin="0,0,8,0"/>
-                            <TextBlock Text="Datenbank aktuell" Foreground="#73D9B5" FontSize="10" VerticalAlignment="Center"/>
+                            <TextBlock Text="Status" Foreground="#73D9B5" FontSize="10" VerticalAlignment="Center"/>
+                           <!-- #73D9B5,
+                                #142B24
+                            -->
                         </StackPanel>
                     </Border>
                     <StackPanel Grid.Column="2" Orientation="Horizontal">
