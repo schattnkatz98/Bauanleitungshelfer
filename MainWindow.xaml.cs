@@ -213,7 +213,7 @@ namespace WpfApp1
             RefreshRecipeSummary();
         }
 
-        private void ResetOwnedItems()
+        private void DebugIncreaseAllItems()
         {
             foreach (InventoryItem item in inventoryItems)
             {
@@ -234,7 +234,7 @@ namespace WpfApp1
 
             if (e.Key == Key.F)
             {
-                ResetOwnedItems();
+                DebugIncreaseAllItems();
                 e.Handled = true;
             }
         }
