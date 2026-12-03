@@ -1,8 +1,9 @@
-﻿<Window x:Class="WpfApp1.MainWindow"
+﻿<Window
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" x:Class="WpfApp1.MainWindow"
         mc:Ignorable="d"
         Title="Bauplan Manager"
         Width="1310"
@@ -16,14 +17,7 @@
         AllowsTransparency="False"
         PreviewKeyDown="Window_PreviewKeyDown">
 
-    <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="0" 
-                      ResizeBorderThickness="6" 
-                      GlassFrameThickness="0" 
-                      CornerRadius="0"/>
-    </WindowChrome.WindowChrome>
-    
-    
+
     <Window.Resources>
         <SolidColorBrush x:Key="BackgroundBrush" Color="#0B0C12"/>
         <SolidColorBrush x:Key="PanelBrush" Color="#0F1017"/>
@@ -37,7 +31,7 @@
         <SolidColorBrush x:Key="SecondaryTextBrush" Color="#808295"/>
         <SolidColorBrush x:Key="WhiteBrush" Color="#ffffff"/>
 
-        <Style x:Key="WindowButtonStyle" TargetType="Button">
+        <Style x:Key="WindowButtonStyle" TargetType="{x:Type Button}">
             <Setter Property="Width" Value="42"/>
             <Setter Property="Height" Value="40"/>
             <Setter Property="Background" Value="Transparent"/>
@@ -47,7 +41,7 @@
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="Button">
+                    <ControlTemplate TargetType="{x:Type Button}">
                         <Border x:Name="Root" Background="{TemplateBinding Background}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
@@ -62,7 +56,7 @@
             </Setter>
         </Style>
 
-        <Style x:Key="SidebarButtonStyle" TargetType="Button">
+        <Style x:Key="SidebarButtonStyle" TargetType="{x:Type Button}">
             <Setter Property="Height" Value="46"/>
             <Setter Property="Margin" Value="10,0,10,8"/>
             <Setter Property="Background" Value="Transparent"/>
@@ -72,7 +66,7 @@
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="Button">
+                    <ControlTemplate TargetType="{x:Type Button}">
                         <Border x:Name="Root" Background="{TemplateBinding Background}" CornerRadius="10">
                             <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
                         </Border>
@@ -91,13 +85,13 @@
             </Setter>
         </Style>
 
-        <Style x:Key="ActiveSidebarButtonStyle" TargetType="Button" BasedOn="{StaticResource SidebarButtonStyle}">
+        <Style x:Key="ActiveSidebarButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource SidebarButtonStyle}">
             <Setter Property="Background" Value="#24223A"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
         </Style>
 
-        <Style x:Key="CounterButtonStyle" TargetType="Button">
+        <Style x:Key="CounterButtonStyle" TargetType="{x:Type Button}">
             <Setter Property="Width" Value="30"/>
             <Setter Property="Height" Value="30"/>
             <Setter Property="Background" Value="#20212D"/>
@@ -108,7 +102,7 @@
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="Button">
+                    <ControlTemplate TargetType="{x:Type Button}">
                         <Border x:Name="Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
@@ -123,17 +117,17 @@
             </Setter>
         </Style>
 
-        <Style TargetType="ScrollBar">
+        <Style TargetType="{x:Type ScrollBar}">
             <Setter Property="Width" Value="8"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="ScrollBar">
+                    <ControlTemplate TargetType="{x:Type ScrollBar}">
                         <Track x:Name="PART_Track" IsDirectionReversed="True">
                             <Track.Thumb>
                                 <Thumb>
                                     <Thumb.Template>
-                                        <ControlTemplate TargetType="Thumb">
+                                        <ControlTemplate TargetType="{x:Type Thumb}">
                                             <Border Width="4" Background="#7454F8" CornerRadius="3"/>
                                         </ControlTemplate>
                                     </Thumb.Template>
@@ -145,14 +139,14 @@
             </Setter>
         </Style>
 
-        <Style x:Key="ProgressStyle" TargetType="ProgressBar">
+        <Style x:Key="ProgressStyle" TargetType="{x:Type ProgressBar}">
             <Setter Property="Height" Value="5"/>
             <Setter Property="Background" Value="#292A38"/>
             <Setter Property="Foreground" Value="#8B5CF6"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="ProgressBar">
+                    <ControlTemplate TargetType="{x:Type ProgressBar}">
                         <Grid>
                             <Border Background="{TemplateBinding Background}" CornerRadius="3"/>
                             <Grid x:Name="PART_Track" ClipToBounds="True">
@@ -194,7 +188,7 @@
                         <Border Grid.Column="1" Padding="12,6" Background="#322A1B" CornerRadius="12">
                             <TextBlock Text="{Binding StatusText}" FontSize="10" FontWeight="SemiBold">
                                 <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
+                                    <Style TargetType="{x:Type TextBlock}">
                                         <Setter Property="Foreground" Value="#F2C166"/>
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsBuildable}" Value="True">
@@ -225,7 +219,7 @@
                                         </Grid.ColumnDefinitions>
                                         <Ellipse Width="9" Height="9" HorizontalAlignment="Left">
                                             <Ellipse.Style>
-                                                <Style TargetType="Ellipse">
+                                                <Style TargetType="{x:Type Ellipse}">
                                                     <Setter Property="Fill" Value="{StaticResource OrangeBrush}"/>
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsCovered}" Value="True">
@@ -237,7 +231,7 @@
                                         </Ellipse>
                                         <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
                                             <TextBlock.Style>
-                                                <Style TargetType="TextBlock">
+                                                <Style TargetType="{x:Type TextBlock}">
                                                     <Setter Property="Foreground" Value="#F1C479"/>
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsCovered}" Value="True">
@@ -250,7 +244,7 @@
                                         </TextBlock>
                                         <TextBlock Grid.Column="2" Text="{Binding AmountText}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center">
                                             <TextBlock.Style>
-                                                <Style TargetType="TextBlock">
+                                                <Style TargetType="{x:Type TextBlock}">
                                                     <Setter Property="Foreground" Value="#F59E0B"/>
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsCovered}" Value="True">
@@ -275,6 +269,14 @@
             </Border>
         </DataTemplate>
     </Window.Resources>
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" 
+                      ResizeBorderThickness="6" 
+                      GlassFrameThickness="0" 
+                      CornerRadius="0"/>
+    </WindowChrome.WindowChrome>
+
 
     <Border x:Name="WindowBorder" Background="{StaticResource BackgroundBrush}" BorderBrush="#252632" BorderThickness="1">
         <Grid>
@@ -301,7 +303,7 @@
                         <StackPanel Orientation="Horizontal">
                             <Ellipse Width="8" Height="8" Fill="{StaticResource GreenBrush}" Margin="0,0,8,0"/>
                             <TextBlock Text="Status" Foreground="#73D9B5" FontSize="10" VerticalAlignment="Center"/>
-                           <!-- #73D9B5,
+                            <!-- #73D9B5,
                                 #142B24
                             -->
                         </StackPanel>
@@ -473,7 +475,7 @@
                     </ScrollViewer>
                 </Grid>
 
-                <Grid x:Name="ProfilView" Grid.Column="1" Visibility="Visible" Margin="30">
+                <Grid x:Name="ProfilView" Grid.Column="1" Visibility="Collapsed" Margin="30">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
@@ -557,23 +559,33 @@
                     </Border>
                 </Grid>
 
-                <Grid x:Name="EinstellungenView" Grid.Column="1" Visibility="Collapsed" Margin="30">
+                <Grid x:Name="EinstellungenView" Grid.Column="1" Visibility="Visible" Margin="30">
                     <StackPanel>
                         <TextBlock Text="Einstellungen" Foreground="White" FontSize="28" FontWeight="Bold"/>
                         <TextBlock Text="Weitere Optionen können hier später ergänzt werden." Foreground="{StaticResource SecondaryTextBrush}" Margin="0,8,0,24"/>
-                        <Border Width="480" Padding="20" HorizontalAlignment="Left" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="12">
+                        <Border Width="376" Padding="20" HorizontalAlignment="Left" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="12">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="34"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <Image Source="/Assets/square-pen.png" Width="22" Height="22"/>
+                                <Image Source="/Assets/square-pen.png" Width="22" Height="22" RenderTransformOrigin="-1.818,0.25" Margin="0,0,10,0"/>
                                 <StackPanel Grid.Column="1">
                                     <TextBlock Text="Bauanleitungen verwalten" Foreground="White" FontWeight="SemiBold"/>
                                     <TextBlock Text="Das Hinzufügen und Bearbeiten ist laut Lastenheft optional." Foreground="#808295" FontSize="11" Margin="0,6,0,0"/>
                                 </StackPanel>
                             </Grid>
                         </Border>
+                        <ui:Button Content="Button" Height="90" Width="268" Background="#FFDE3535" RenderTransformOrigin="0.5,0.5" Click="Button_Click">
+                            <ui:Button.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform/>
+                                    <SkewTransform/>
+                                    <RotateTransform/>
+                                    <TranslateTransform X="-350" Y="15"/>
+                                </TransformGroup>
+                            </ui:Button.RenderTransform>
+                        </ui:Button>
                     </StackPanel>
                 </Grid>
             </Grid>

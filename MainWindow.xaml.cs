@@ -246,10 +246,6 @@ namespace WpfApp1
 
         private void SearchBox_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Key == Key.Enter)
-            {
-                ApplyRecipeFilter();
-            }
 
             if (e.Key == Key.Escape)
             {
@@ -503,6 +499,11 @@ namespace WpfApp1
             }
             public event PropertyChangedEventHandler? PropertyChanged;
 
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            Debug.WriteLine("test");
         }
     }
 }
